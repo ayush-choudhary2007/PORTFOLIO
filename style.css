@@ -253,3 +253,25 @@ h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3.6rem, 8vw
 .socials { flex-wrap: wrap; align-items: center; }
 .cgpa-chip { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; margin-left: 8px; border-radius: 12px; border: 1px solid rgba(255,77,28,.35); background: rgba(255,77,28,.08); font-size: 11px; letter-spacing: .12em; color: var(--muted); }
 .cgpa-chip b { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1; letter-spacing: .04em; color: #fff; }
+
+/* ===== Fixes: mobile overflow + polish ===== */
+.hero-grid > *, .about-grid > *, .project > * { min-width: 0; }
+
+@media (max-width: 1023px) {
+  .hero-grid, .about-grid, .project { grid-template-columns: minmax(0, 1fr); }
+}
+
+.glass, .nav, .float-card { -webkit-backdrop-filter: blur(12px); }
+.hero { min-height: 100vh; min-height: 100svh; }
+
+@media (max-width: 640px) {
+  .code { font-size: 11px; padding: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .stat { padding: 0 10px; gap: 12px; }
+  .stat small { font-size: 10px; }
+  .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .btn-row .btn { flex: 1 1 220px; justify-content: center; }
+}
+
+@media (hover: none) {
+  .skill-box:hover { transform: none; box-shadow: none; border-color: rgba(255,255,255,.1); }
+}
